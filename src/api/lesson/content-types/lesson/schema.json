@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "lessons",
+  "info": {
+    "singularName": "lesson",
+    "pluralName": "lessons",
+    "displayName": "Lesson",
+    "description": "Leçons de chaque cours pour les élèves"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "content": { "type": "richtext" },
+    "pdf_url": { "type": "text" },
+    "video_url": { "type": "text" },
+    "order_no": { "type": "integer" },
+    "is_published": { "type": "boolean", "default": false },
+    "course": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::course.course",
+      "inversedBy": "lessons"
+    },
+    "ai_sessions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::ai-session.ai-session",
+      "mappedBy": "lesson"
+    },
+    "assessments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::assessment.assessment",
+      "mappedBy": "lesson"
+    },
+    "progresses": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::progress.progress",
+      "mappedBy": "lesson"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "collectionType",
+  "collectionName": "transcripts",
+  "info": {
+    "singularName": "transcript",
+    "pluralName": "transcripts",
+    "displayName": "Transcript"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "summary": { "type": "text" },
+    "keywords": { "type": "text" },
+    "language": { "type": "string" },
+    "ai_session": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::ai-session.ai-session",
+      "inversedBy": "transcript"
+    }
+  }
+}
+
+

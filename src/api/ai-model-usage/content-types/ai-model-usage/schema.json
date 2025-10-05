@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ai_model_usages",
+  "info": {
+    "singularName": "ai-model-usage",
+    "pluralName": "ai-model-usages",
+    "displayName": "AiModelUsage"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "model_name": { "type": "string" },
+    "purpose": { "type": "string" },
+    "metadata": { "type": "json" },
+    "used_at": { "type": "datetime" },
+    "ai_session": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ai-session.ai-session",
+      "inversedBy": "ai_model_usages"
+    },
+    "interactions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::interaction.interaction",
+      "mappedBy": "ai_model_usage"
+    }
+  }
+}
+
+

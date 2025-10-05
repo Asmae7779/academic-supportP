@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "progresses",
+  "info": {
+    "singularName": "progress",
+    "pluralName": "progresses",
+    "displayName": "Progress"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "status": { "type": "string" },
+    "progress_percent": { "type": "decimal" },
+    "last_interaction_at": { "type": "datetime" },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "progresses"
+    },
+    "lesson": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::lesson.lesson",
+      "inversedBy": "progresses"
+    }
+  }
+}
+
+

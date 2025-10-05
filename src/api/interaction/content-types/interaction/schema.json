@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "interactions",
+  "info": {
+    "singularName": "interaction",
+    "pluralName": "interactions",
+    "displayName": "Interaction"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "sender": { "type": "string" },
+    "message_type": { "type": "string" },
+    "content": { "type": "text" },
+    "metadata": { "type": "json" },
+    "ai_session": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ai-session.ai-session",
+      "inversedBy": "interactions"
+    },
+    "ai_model_usage": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ai-model-usage.ai-model-usage",
+      "inversedBy": "interactions"
+    }
+  }
+}
+
+

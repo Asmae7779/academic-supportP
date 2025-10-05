@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ai_sessions",
+  "info": {
+    "singularName": "ai-session",
+    "pluralName": "ai-sessions",
+    "displayName": "AiSession"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "ai_personality": { "type": "string" },
+    "status": { "type": "string" },
+    "feedback": { "type": "text" },
+    "summary": { "type": "text" },
+    "started_at": { "type": "datetime" },
+    "ended_at": { "type": "datetime" },
+    "lesson": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::lesson.lesson",
+      "inversedBy": "ai_sessions"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "ai_sessions"
+    },
+    "interactions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::interaction.interaction",
+      "mappedBy": "ai_session"
+    },
+    "transcript": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::transcript.transcript",
+      "mappedBy": "ai_session"
+    },
+    "ai_model_usages": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::ai-model-usage.ai-model-usage",
+      "mappedBy": "ai_session"
+    }
+  }
+}
+
+
